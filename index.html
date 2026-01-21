@@ -1,0 +1,83 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LAB LABELS - Impressão de Etiquetas</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      /* Configuração global de página para impressoras térmicas 50x30mm */
+      @page {
+        margin: 0 !important;
+        padding: 0 !important;
+        size: 50mm 30mm;
+      }
+
+      /* Estilos para tela (não afetam a impressão) */
+      @media screen {
+        #print-area {
+          display: none;
+        }
+      }
+
+      /* Configurações críticas para IMPRESSÃO */
+      @media print {
+        * {
+          -webkit-print-color-adjust: exact !important;
+          print-color-adjust: exact !important;
+        }
+
+        html, body {
+          width: 50mm !important;
+          height: 30mm !important;
+          margin: 0 !important;
+          padding: 0 !important;
+          background: #fff !important;
+          overflow: visible !important;
+        }
+        
+        #root, .no-print {
+          display: none !important;
+        }
+
+        #print-area {
+          display: block !important;
+          width: 50mm !important;
+          margin: 0 !important;
+          padding: 0 !important;
+        }
+
+        .label-container {
+          display: block !important;
+          width: 50mm !important;
+          height: 30mm !important;
+          page-break-after: always !important;
+          break-after: page !important;
+          margin: 0 !important;
+          padding: 0 !important;
+          border: none !important;
+        }
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "react": "https://esm.sh/react@^19.2.3",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+    "@google/genai": "https://esm.sh/@google/genai@^1.38.0",
+    "lucide-react": "https://esm.sh/lucide-react@^0.562.0",
+    "react-dom": "https://esm.sh/react-dom@^19.2.3"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body class="bg-slate-100">
+    <div id="root"></div>
+    <!-- Área onde as etiquetas são renderizadas para a impressora -->
+    <div id="print-area"></div>
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>

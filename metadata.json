@@ -1,0 +1,8 @@
+
+{
+  "name": "LabLabels Pro",
+  "description": "Sistema de gestão e geração de etiquetas para laboratórios de análise clínica com extração inteligente de dados via PDF ou Imagem.",
+  "requestFramePermissions": [
+    "camera"
+  ]
+}
